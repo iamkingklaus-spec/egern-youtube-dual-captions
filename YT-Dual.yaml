@@ -1,0 +1,15 @@
+name: YouTube 双语字幕 · 轻量版
+description: 原文在上、中文在下。开启后选择外语原字幕。只处理 timedtext，不修改播放器接口。
+scriptings:
+  - http_response:
+      name: YT-Dual
+      match: '^https://(?:www|m)\.youtube\.com/api/timedtext\?'
+      script_url: https://raw.githubusercontent.com/iamkingklaus-spec/egern-youtube-dual-captions/24bc22580b9adf1ff73dbfdc2b1aed59281f591f/YT-Dual.js
+      body_required: true
+      timeout: 8
+      max_size: 3145728
+mitm:
+  hostnames:
+    includes:
+      - www.youtube.com
+      - m.youtube.com
